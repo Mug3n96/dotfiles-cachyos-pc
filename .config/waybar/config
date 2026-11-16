@@ -13,7 +13,7 @@
 
   "modules-left": ["custom/launcher", "hyprland/workspaces", "custom/scratchpad", "hyprland/submap"],
   "modules-center": ["custom/weather", "clock", "custom/media-prev", "custom/media", "custom/media-next"],
-  "modules-right": ["tray", "pulseaudio", "cpu", "memory", "temperature", "network", "custom/power"],
+  "modules-right": ["custom/mail", "tray", "pulseaudio", "group/hw", "network", "custom/power"],
 
   "custom/launcher": {
     "format": "󰣇",
@@ -104,6 +104,15 @@
     "on-click": "~/.config/hypr/scripts/waybar-media next"
   },
 
+  "custom/mail": {
+    "exec": "~/.config/hypr/scripts/waybar-mail",
+    "return-type": "json",
+    "restart-interval": 2,
+    "on-click": "~/.config/hypr/scripts/waybar-mail toggle",
+    "on-click-middle": "~/.config/hypr/scripts/waybar-mail compose",
+    "on-click-right": "~/.config/hypr/scripts/waybar-mail compose"
+  },
+
   "tray": {
     "icon-size": 16,
     "spacing": 10
@@ -116,6 +125,18 @@
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "tooltip-format": "{desc}"
+  },
+
+  // CPU immer sichtbar, Speicher + Temperatur klappen bei Hover daneben auf
+  // (spart ~170 px, sonst stößt die rechte Insel an die Mitte)
+  "group/hw": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "children-class": "hw-child",
+      "transition-left-to-right": true
+    },
+    "modules": ["cpu", "memory", "temperature"]
   },
 
   "cpu": {
