@@ -39,7 +39,7 @@ BUTTONS = {
     "prev": ("\U000f04ae", "Vorheriger Titel", "can_prev"),
     "next": ("\U000f04ad", "Nächster Titel",   "can_next"),
 }
-TITLE_MAX, ARTIST_MAX = 34, 20
+TITLE_MAX, ARTIST_MAX, LABEL_MAX = 32, 18, 38  # Interpret nur, wenn alles in LABEL_MAX passt
 
 
 def read_state():
@@ -154,7 +154,12 @@ def refresh(*_):
 
     label = shorten(title, TITLE_MAX) if title else ""
     if artist:
-        label = f"{label} – {shorten(artist, ARTIST_MAX)}" if label else shorten(artist, ARTIST_MAX)
+        a = shorten(artist, ARTIST_MAX)
+        if not label:
+            label = a
+        elif len(label) + 3 + len(a) <= LABEL_MAX:
+            label = f"{label} – {a}"
+        # sonst nur Titel: Interpret steht im Tooltip
     if not label:
         label = name
 
